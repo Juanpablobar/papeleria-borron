@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papelería Borrón</title>
+<meta name="description" content="Plumas, libretas y útiles para rayar sin miedo. Prueba las plumas en pantalla, arma tu libreta y encuentra tu tienda Borrón.">
+<meta name="theme-color" content="#ff9db5">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Papelería Borrón">
+<meta property="og:description" content="Prueba las plumas en pantalla y arma tu propia libreta.">
+<meta property="og:url" content="https://juanpablobar.github.io/papeleria-borron/">
+<meta property="og:image" content="https://juanpablobar.github.io/papeleria-borron/portada.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gochi+Hand&family=Onest:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#productos">Saltar al contenido</a>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Borrón, inicio">
+    <svg viewBox="0 0 44 32" aria-hidden="true"><g transform="rotate(-14 22 16)"><rect x="3" y="7" width="38" height="18" rx="5" fill="#2436e0"/><path d="M8 7h13l-5 18H8a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z" fill="#fff"/></g></svg>
+    Borrón
+  </a>
+  <nav aria-label="Principal">
+    <a href="#productos">Productos</a>
+    <a href="#libreta">Arma tu libreta</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#tiendas">Tiendas</a>
+  </nav>
+  <button class="bag" id="bagOpen" type="button">Bolsa <span id="bagCount">0</span></button>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="pad" id="pad">
+      <div class="pad-text">
+        <h1>Ráyale sin miedo</h1>
+        <p>Somos una papelería y esta hoja es para probar. Escoge algo de abajo y garabatea.</p>
+      </div>
+      <canvas id="marker" aria-hidden="true"></canvas>
+      <canvas id="ink" role="img" aria-label="Hoja de prueba: dibuja con el mouse o el dedo"></canvas>
+      <div class="sweeper" id="sweeper" aria-hidden="true"></div>
+      <div class="pad-tools">
+        <button type="button" id="wipe">Borrón y cuenta nueva</button>
+        <button type="button" id="save">Guardar dibujo</button>
+      </div>
+    </div>
+    <div class="tray" id="tray" role="group" aria-label="Escoge con qué rayar"></div>
+  </section>
+
+  <section class="band products" id="productos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Lo que hay en el mostrador</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar productos"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band maker" id="libreta">
+    <div class="wrap maker-in">
+      <div class="preview" id="preview"></div>
+      <form id="maker">
+        <h2>Arma tu libreta</h2>
+        <p>96 hojas de papel de 90 g que aguantan plumón. Tú decides todo lo demás.</p>
+        <fieldset><legend>Pasta</legend><div class="opts" id="optColor"></div></fieldset>
+        <fieldset><legend>Estampado</legend><div class="opts" id="optPattern"></div></fieldset>
+        <fieldset><legend>Hojas</legend><div class="opts" id="optRule"></div></fieldset>
+        <fieldset><legend>Encuadernado</legend><div class="opts" id="optBind"></div></fieldset>
+        <label class="name" for="owner">Nombre en la etiqueta <small>(+$25)</small>
+          <input id="owner" name="owner" maxlength="14" autocomplete="off" placeholder="Déjalo vacío si no quieres">
+        </label>
+        <div class="buy"><output id="makerPrice" for="maker"></output><button class="btn yellow" type="submit">Agregar a la bolsa</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band services" id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <h2>Lista de pendientes que te resolvemos</h2>
+        <p>Palomea lo que necesitas y te decimos desde cuánto sale.</p>
+      </div>
+      <ul class="todo" id="todo"></ul>
+      <p class="sum" id="sum" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="band stores" id="tiendas">
+    <div class="wrap">
+      <h2>Tres tiendas, mucho que rayar</h2>
+      <div class="shops" id="shops"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p class="big">¿Te equivocaste? Borrón y cuenta nueva.</p>
+      <div>
+        <h3>Escríbenos</h3>
+        <p>hola@borron.example<br>55 5555 0142</p>
+      </div>
+      <div>
+        <h3>Cambios</h3>
+        <p>Tienes 30 días para cambiar lo que no te gustó, aunque ya lo hayas rayado.</p>
+      </div>
+    </div>
+    <p class="fine">Borrón es una marca ficticia. Productos, precios, direcciones y contacto son de muestra.</p>
+  </div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bagTitle">
+  <div class="bag-in">
+    <div class="bag-head"><h2 id="bagTitle">Tu bolsa</h2><button type="button" id="bagClose" aria-label="Cerrar bolsa">Cerrar</button></div>
+    <div id="bagBody"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:20px">Activa JavaScript para ver los productos y usar la hoja de prueba.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
