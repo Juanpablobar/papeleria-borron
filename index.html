@@ -3,129 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Papelería Borrón</title>
-<meta name="description" content="Plumas, libretas y útiles para rayar sin miedo. Prueba las plumas en pantalla, arma tu libreta y encuentra tu tienda Borrón.">
-<meta name="theme-color" content="#ff9db5">
+<title>Borrón Papelería</title>
+<meta name="description" content="Libretas cosidas, instrumentos de escritura y papelería personalizada para personas y empresas. Tiendas en Ciudad de México, Guadalajara y Oaxaca.">
+<meta name="theme-color" content="#1b2d63">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-<meta property="og:title" content="Papelería Borrón">
-<meta property="og:description" content="Prueba las plumas en pantalla y arma tu propia libreta.">
+<meta property="og:title" content="Borrón Papelería">
+<meta property="og:description" content="Libretas cosidas, instrumentos de escritura y papelería personalizada.">
 <meta property="og:url" content="https://juanpablobar.github.io/papeleria-borron/">
-<meta property="og:image" content="https://juanpablobar.github.io/papeleria-borron/portada.png">
+<meta property="og:image" content="https://juanpablobar.github.io/papeleria-borron/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gochi+Hand&family=Onest:wght@400;500;700&display=swap">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#productos">Saltar al contenido</a>
-
+<a class="skip" href="#coleccion">Saltar al contenido</a>
 <header class="top">
-  <a class="logo" href="#inicio" aria-label="Borrón, inicio">
-    <svg viewBox="0 0 44 32" aria-hidden="true"><g transform="rotate(-14 22 16)"><rect x="3" y="7" width="38" height="18" rx="5" fill="#2436e0"/><path d="M8 7h13l-5 18H8a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z" fill="#fff"/></g></svg>
-    Borrón
-  </a>
+  <a class="logo" href="#inicio">Borrón</a>
   <nav aria-label="Principal">
-    <a href="#productos">Productos</a>
-    <a href="#libreta">Arma tu libreta</a>
-    <a href="#servicios">Servicios</a>
+    <a href="#coleccion">Colección</a>
+    <a href="#personalizar">Personalizar</a>
+    <a href="#empresas">Empresas</a>
     <a href="#tiendas">Tiendas</a>
   </nav>
-  <button class="bag" id="bagOpen" type="button">Bolsa <span id="bagCount">0</span></button>
+  <button type="button" id="bagOpen">Bolsa (<span id="bagCount">0</span>)</button>
 </header>
 
 <main>
   <section class="hero" id="inicio">
-    <div class="pad" id="pad">
-      <div class="pad-text">
-        <h1>Ráyale sin miedo</h1>
-        <p>Somos una papelería y esta hoja es para probar. Escoge algo de abajo y garabatea.</p>
-      </div>
-      <canvas id="marker" aria-hidden="true"></canvas>
-      <canvas id="ink" role="img" aria-label="Hoja de prueba: dibuja con el mouse o el dedo"></canvas>
-      <div class="sweeper" id="sweeper" aria-hidden="true"></div>
-      <div class="pad-tools">
-        <button type="button" id="wipe">Borrón y cuenta nueva</button>
-        <button type="button" id="save">Guardar dibujo</button>
-      </div>
+    <picture>
+      <source media="(max-width:760px)" srcset="img/hero-movil.webp">
+      <img src="img/hero.webp" width="2000" height="1100" fetchpriority="high" alt="Libretas de tela azul y gris, lápices, una goma y un sobre lacrado sobre una mesa con luz de ventana">
+    </picture>
+    <div class="hero-text">
+      <h1>Papelería hecha para usarse todos los días</h1>
+      <p>Libretas cosidas, instrumentos de escritura y papel de buena calidad, para tu escritorio o el de tu empresa.</p>
+      <a class="btn" href="#coleccion">Ver la colección</a>
     </div>
-    <div class="tray" id="tray" role="group" aria-label="Escoge con qué rayar"></div>
   </section>
 
-  <section class="band products" id="productos">
+  <section class="band" id="coleccion">
     <div class="wrap">
       <div class="head">
-        <h2>Lo que hay en el mostrador</h2>
-        <div class="filters" id="filters" role="group" aria-label="Filtrar productos"></div>
+        <h2>Colección</h2>
+        <p>Pocas piezas, elegidas por cómo escriben, cómo envejecen y lo fácil que es reponerlas.</p>
       </div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
-  <section class="band maker" id="libreta">
-    <div class="wrap maker-in">
-      <div class="preview" id="preview"></div>
-      <form id="maker">
-        <h2>Arma tu libreta</h2>
-        <p>96 hojas de papel de 90 g que aguantan plumón. Tú decides todo lo demás.</p>
-        <fieldset><legend>Pasta</legend><div class="opts" id="optColor"></div></fieldset>
-        <fieldset><legend>Estampado</legend><div class="opts" id="optPattern"></div></fieldset>
-        <fieldset><legend>Hojas</legend><div class="opts" id="optRule"></div></fieldset>
-        <fieldset><legend>Encuadernado</legend><div class="opts" id="optBind"></div></fieldset>
-        <label class="name" for="owner">Nombre en la etiqueta <small>(+$25)</small>
-          <input id="owner" name="owner" maxlength="14" autocomplete="off" placeholder="Déjalo vacío si no quieres">
-        </label>
-        <div class="buy"><output id="makerPrice" for="maker"></output><button class="btn yellow" type="submit">Agregar a la bolsa</button></div>
-      </form>
+  <section class="maker" id="personalizar">
+    <div class="photo">
+      <div class="frame" id="frame">
+        <img id="cover" src="img/libreta-tinta.webp" width="1000" height="1200" alt="Libreta con pasta de tela color tinta">
+        <div class="stamp" id="stamp" aria-hidden="true"><span id="stampText"></span></div>
+      </div>
+    </div>
+    <form id="maker">
+      <h2>Una libreta con tus iniciales</h2>
+      <p>Pasta dura forrada en tela y grabado en dorado. Se entrega en cinco días hábiles.</p>
+      <fieldset><legend>Tela: <span id="colorName">Tinta</span></legend><div class="opts" id="colors"></div></fieldset>
+      <fieldset><legend>Papel</legend><div class="opts" id="papers"></div></fieldset>
+      <label for="initials">Iniciales, hasta cuatro caracteres (+$90)
+        <input id="initials" name="initials" maxlength="4" autocomplete="off" spellcheck="false" value="J.R.">
+      </label>
+      <div class="buy"><output id="price" for="maker"></output><button class="btn light" type="submit">Agregar a la bolsa</button></div>
+    </form>
+  </section>
+
+  <section class="band spec">
+    <div class="wrap spec-in">
+      <img src="img/grabado.webp" width="1400" height="1100" loading="lazy" alt="Detalle de iniciales grabadas en dorado sobre tela azul">
+      <div>
+        <h2>Cómo está hecha</h2>
+        <dl>
+          <div><dt>192 páginas</dt><dd>Papel de 100 g/m², libre de ácido. La tinta de pluma fuente no traspasa.</dd></div>
+          <div><dt>Costura a hilo</dt><dd>Abre plana a 180° y las hojas no se desprenden.</dd></div>
+          <div><dt>14 × 21 cm</dt><dd>Formato A5, con listón separador y cantos redondeados.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <section class="band services" id="servicios">
+  <section class="band biz" id="empresas">
     <div class="wrap">
       <div class="head">
-        <h2>Lista de pendientes que te resolvemos</h2>
-        <p>Palomea lo que necesitas y te decimos desde cuánto sale.</p>
+        <h2>Servicios para empresas</h2>
+        <p>Un solo contacto para toda tu papelería, con muestra física antes de producir.</p>
       </div>
-      <ul class="todo" id="todo"></ul>
-      <p class="sum" id="sum" aria-live="polite"></p>
+      <table>
+        <thead><tr><th scope="col">Servicio</th><th scope="col">Incluye</th><th scope="col">Mínimo</th><th scope="col">Entrega</th></tr></thead>
+        <tbody id="services"></tbody>
+      </table>
+      <p class="mail">Pide tu cotización a <a href="mailto:empresas@borron.example">empresas@borron.example</a></p>
     </div>
   </section>
 
-  <section class="band stores" id="tiendas">
-    <div class="wrap">
-      <h2>Tres tiendas, mucho que rayar</h2>
+  <section class="stores" id="tiendas">
+    <img src="img/estante.webp" width="2000" height="900" loading="lazy" alt="Estantes de madera con libretas de tela, lápices y pilas de cuadernos">
+    <div class="band"><div class="wrap">
+      <h2>Tiendas</h2>
       <div class="shops" id="shops"></div>
-    </div>
+    </div></div>
   </section>
 </main>
 
-<footer class="band foot">
-  <div class="wrap">
-    <div class="foot-in">
-      <p class="big">¿Te equivocaste? Borrón y cuenta nueva.</p>
-      <div>
-        <h3>Escríbenos</h3>
-        <p>hola@borron.example<br>55 5555 0142</p>
-      </div>
-      <div>
-        <h3>Cambios</h3>
-        <p>Tienes 30 días para cambiar lo que no te gustó, aunque ya lo hayas rayado.</p>
-      </div>
-    </div>
-    <p class="fine">Borrón es una marca ficticia. Productos, precios, direcciones y contacto son de muestra.</p>
+<footer class="band">
+  <div class="wrap foot">
+    <p class="logo">Borrón</p>
+    <p>hola@borron.example<br>55 5555 0142</p>
+    <p>Envíos a todo México.<br>Cambios durante 30 días.</p>
+    <p class="fine">Borrón es una marca ficticia. Productos, precios, direcciones y contacto son de muestra. Las imágenes son renders 3D.</p>
   </div>
 </footer>
 
 <dialog id="bag" aria-labelledby="bagTitle">
   <div class="bag-in">
-    <div class="bag-head"><h2 id="bagTitle">Tu bolsa</h2><button type="button" id="bagClose" aria-label="Cerrar bolsa">Cerrar</button></div>
+    <div class="bag-head"><h2 id="bagTitle">Tu bolsa</h2><button type="button" id="bagClose">Cerrar</button></div>
     <div id="bagBody"></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<noscript><p style="padding:20px">Activa JavaScript para ver los productos y usar la hoja de prueba.</p></noscript>
+<noscript><p style="padding:20px">Activa JavaScript para ver los productos y personalizar tu libreta.</p></noscript>
 <script src="app.js"></script>
 </body>
 </html>
